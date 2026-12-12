@@ -16,6 +16,13 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
         python: ["3.9", "3.13"]
+        exclude:
+          - os: ubuntu-latest
+            python: "3.9"
+        include:
+          # setup-python provides Linux Python 3.9 builds for Ubuntu 24.04.
+          - os: ubuntu-24.04
+            python: "3.9"
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -31,6 +38,14 @@ jobs:
         run: python scripts/verify_release.py
       - name: Verify committed manifest is deterministic
         run: git diff --exit-code -- RELEASE_MANIFEST.json
+      - name: Reproduce offline session recovery
+        run: python experiments/session_recovery_demo.py
+      - name: Build the installable runtime
+        run: |
+          python -m pip install "setuptools>=68" wheel
+          python -m pip wheel --no-index --no-deps --no-build-isolation --wheel-dir dist .
+      - name: Verify installed workbench outside the checkout
+        run: python scripts/verify_installed_workbench.py --wheel-dir dist
       - name: Generate privacy-bounded test receipt
         env:
           PYTHONPATH: src
