@@ -161,6 +161,9 @@ def main():
         run([str(codec), '--help'], project, env)
         # Only the installed package creates this fixed, explicitly synthetic draft.
         driver = '''import hashlib,json,pathlib,sys
+from importlib.metadata import version
+import anvil_alpha
+assert anvil_alpha.__version__ == version('anvil-reference')
 from anvil_workbench import workbench as w
 from anvil_workbench.proposal_checks import TestRunner
 assert pathlib.Path(w.__file__).resolve().is_relative_to(pathlib.Path(sys.prefix).resolve())

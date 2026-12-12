@@ -181,6 +181,40 @@ class JobCommandTests(unittest.TestCase):
             self.assertTrue(result['blocked'])
             self.assertEqual(result['model_requests'], 0)
 
+    def test_cli_keeps_historical_check_output_private_by_default(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            caps, _ = self.case(root, ('a.py',))
+            capsule = root / caps[0]
+            packet = json.loads(capsule.read_bytes())
+            secret = 'sample private traceback\nprivate line'
+            packet['historical_notes'] = dict(untrusted=True, check_summary=secret,
+                                              test_plan_sha256='e' * 64, reported_check='failed')
+            capsule.write_text(json.dumps(packet), encoding='utf-8')
+            args = ['--project-root', str(root), '--intent-file', 'task.txt',
+                    '--export-patch', 'blocked.patch'] + caps
+            for flags in ([], ['--json'], ['--json', '--include-failure-output']):
+                with self.subTest(flags=flags), contextlib.redirect_stdout(io.StringIO()) as out:
+                    self.assertEqual(jobs.main(flags + args), 2)
+                    self.assertFalse((root / 'blocked.patch').exists())
+                    if '--include-failure-output' not in flags:
+                        self.assertNotIn('private', out.getvalue())
+                    if '--json' in flags:
+                        view = json.loads(out.getvalue())
+                        self.assertTrue(view['blocked'])
+                        self.assertFalse(view['approved'] or view['applied'])
+                        item = view['items'][0]
+                        self.assertEqual(item['status'], 'quarantined')
+                        if '--include-failure-output' in flags:
+                            self.assertEqual(item['recorded_failure'], secret)
+                            self.assertIs(item['recorded_failure_untrusted'], True)
+                        else:
+                            self.assertNotIn('recorded_failure', item)
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(jobs.main(['--json','--project-root', str(root),
+                                            '--intent-file','missing.txt'] + caps), 2)
+                self.assertNotIn(str(root), json.loads(out.getvalue())['message'])
+
     def test_capsule_count_and_intent_byte_bounds(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary);caps, _ = self.case(root)

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -54,7 +55,6 @@ def _write(path: Path | None, text: str) -> None:
         sys.stdout.write(text)
         return
 
-    import os
     import stat
     import tempfile
 
@@ -121,7 +121,10 @@ def main(argv: list[str] | None = None) -> int:
     codec = AVP1Codec()
 
     if args.command == "encode":
-        _write(args.output, codec.encode(_load_json(args.input)))
+        wire = codec.encode(_load_json(args.input))
+        if len((wire + os.linesep).encode("utf-8")) > MAX_INPUT_BYTES:
+            raise ValueError("encoded wire exceeds the CLI input limit")
+        _write(args.output, wire)
         return 0
     if args.command == "decode":
         decoded = codec.decode(_read_text(args.input).strip())

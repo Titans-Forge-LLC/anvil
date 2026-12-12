@@ -7,6 +7,12 @@ Use locally excluded paths for private draft files and capsules. This also
 keeps them out of the compact Git snapshot, which refuses large untracked
 files it cannot fingerprint.
 
+By default `anvil-job` omits historical check output from both text and JSON.
+Use `--include-failure-output` only for private local review. It can include
+untrusted source lines and test data. File names and symbols still appear in
+the default summary. The Python `inspect_jobs` API returns private details.
+A failed draft stays blocked regardless of the display option.
+
 ## Before pausing
 
 In the Git worktree root, keep the current base in `module.py` and put the full

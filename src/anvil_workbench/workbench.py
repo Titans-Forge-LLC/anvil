@@ -1104,14 +1104,17 @@ class ProposalSession:
         if result['reviewable']:
             self.sequence += 1
             proposal_id = 'p' + str(self.sequence)
+            blocked = parent_id is not None and self._export_blocked(parent_id)
             self.proposals[proposal_id] = {
                 'file': str(path), 'symbol': request.get('symbol'),
                 'text': result['replacement_text'], 'source_sha256': result['source_sha256'],
                 'format': result['format'],
                 'symbols': result.get('symbols'),
                 'context_symbols': list(result['context_symbols']),
-                'quarantined': parent_id is not None and self._export_blocked(parent_id),
-                'historical_notes_untrusted': parent.get('historical_notes_untrusted') if parent_id else None,
+                'quarantined': blocked,
+                # Keep unresolved quarantine, never reattach a superseded check to a revision.
+                'historical_notes_untrusted': (parent.get('historical_notes_untrusted')
+                                               if blocked and 'executed_check' not in parent else None),
                 # Only an initial request is unambiguous. Manual revisions may
                 # change intent; checkpoint imports deliberately carry no intent.
                 'original_instruction': request['instruction'] if parent_id is None else None,

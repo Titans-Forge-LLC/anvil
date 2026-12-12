@@ -48,7 +48,7 @@
     },
     {
       "path": ".gitignore",
-      "sha256": "9932c4507ee4eb47b93257eb8aca821dca537567c6e6597f8aad0be5c2fb7085"
+      "sha256": "58abb2493896f3ff833d779690eb2db168f8d9f62d8680595480643e538b7dab"
     },
     {
       "path": "BETA_TESTER_GUIDE.md",
@@ -104,7 +104,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "723d2053662bfec70b3e7c167daa7f93d229c8f3f1787a2c2f0acd4ce6ae3429"
+      "sha256": "9b84326388ce9ed187719d2ab85bd3789cea052747d6b0619db30c4529aea56e"
     },
     {
       "path": "RELEASE_EVIDENCE_PACKET.md",
@@ -156,7 +156,7 @@
     },
     {
       "path": "experiments/RESUME_INTERRUPTED_JOB.md",
-      "sha256": "49e9715acc179c81bddf1b24073b74b12a62fcd548d0af687cf8a13115fa6b61"
+      "sha256": "42ef5201e854025a69c604585a507f8ebebd7eeb8de32f7e17ab01cb54695618"
     },
     {
       "path": "experiments/SESSION_RECOVERY.md",
@@ -180,7 +180,7 @@
     },
     {
       "path": "experiments/WORKBENCH.md",
-      "sha256": "dfc671495bbb5df37ad8968626e0ce7fe5da6133abcbeb699ff11af875c531d4"
+      "sha256": "738666946ffd7f7b392bfb767f21711a9ffd83c8ed375df56c4f2149b1e1eb70"
     },
     {
       "path": "experiments/compare_edit_proposals.py",
@@ -264,7 +264,7 @@
     },
     {
       "path": "scripts/verify_installed_workbench.py",
-      "sha256": "fa3d98509ffa1f4074a9cd9462c081f59b50587254045de8976d66ad6390597c"
+      "sha256": "75022f1fde166f4f151e5e007a5f58fc9779f022c824650d7cf3f328a4fe8256"
     },
     {
       "path": "scripts/verify_release.py",
@@ -316,11 +316,11 @@
     },
     {
       "path": "src/anvil_alpha/__init__.py",
-      "sha256": "81c36e146755980cebfd354df09b9f416ee3def50c91c900feb2d6a146d76ca3"
+      "sha256": "d1a3f1aa18e80936dad93a5c2e9b3eba09fa3b82e190a5ab7db219c5182d272f"
     },
     {
       "path": "src/anvil_alpha/cli.py",
-      "sha256": "573ae0aa7732b787af3283b61da8d648394661e3f12748de43adbb2e5510fb9c"
+      "sha256": "6315598711c2e283401f392de9adc49f1cea7ce370c385db94a0afa0d5770674"
     },
     {
       "path": "src/anvil_alpha/codec.py",
@@ -340,7 +340,7 @@
     },
     {
       "path": "src/anvil_workbench/jobs.py",
-      "sha256": "407df816798e1c7170185a4b9777138e815ac1592923255fee9f665188b63a3f"
+      "sha256": "5d8dc22c2b5a8346f149f48e1c5c620726eef06f8068445d0c2192581ec4fdb9"
     },
     {
       "path": "src/anvil_workbench/pre_draft.py",
@@ -348,11 +348,11 @@
     },
     {
       "path": "src/anvil_workbench/proposal_checks.py",
-      "sha256": "9eb6b9b7c39ef74863ca879313aa769a28eb35ff70d699701e83d432ee7d5264"
+      "sha256": "a26eb40a42f6e938217e4bb7f8fc03cb323d3730b50cc8538a45d485e97d6f9e"
     },
     {
       "path": "src/anvil_workbench/workbench.py",
-      "sha256": "83712b832420e36443c7ba1bee41e0499b1cc1d9fd726f7e2bcea0ba530c17d7"
+      "sha256": "4f85b48fe3cb6cbe46f74cdc683a4504ba10c60d9870782da6c534a64e136fcb"
     },
     {
       "path": "tests/test_atomic_output.py",
@@ -360,11 +360,11 @@
     },
     {
       "path": "tests/test_capture_candidate.py",
-      "sha256": "cd1f500fc07e8e59ac20ce2469edc4f835a990a3abf1d8aa5c2479da2419d39a"
+      "sha256": "c3dae2c64b56634fe5ea0d0ea8524bfbe6804823f61bc665cff1db38439f60b4"
     },
     {
       "path": "tests/test_cli_limits.py",
-      "sha256": "58706528d3ab5e4a05b07f1e23a98454b904ecc63206ae5afa8502c2ddf8cbbd"
+      "sha256": "b41103774581c4ba2d9233f1fbfafea3bfb266191c14d84b505d9daf740b4f7a"
     },
     {
       "path": "tests/test_codec.mjs",
@@ -388,7 +388,7 @@
     },
     {
       "path": "tests/test_job_cli.py",
-      "sha256": "9638e3d006e8f68fdd2d3bb2006548e30e4ec885bf0e8f513e664b60d2869d44"
+      "sha256": "929f9e670bc3f630f78ff00bb9230b163a5ab8a0876ee7cc6b0e73497920927e"
     },
     {
       "path": "tests/test_job_resolution.py",
@@ -408,7 +408,7 @@
     },
     {
       "path": "tests/test_proposal_checks.py",
-      "sha256": "7d660840e3bb7e7130f9c44d85587b8db5cf5d90ffbd1a0e12db58fd6adb909b"
+      "sha256": "772a44c506270458a3c93d8763e461beb6c8ea842a87121a13ff2397a92ca86c"
     },
     {
       "path": "tests/test_reasoning_signature.py",

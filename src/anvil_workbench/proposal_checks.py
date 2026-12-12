@@ -160,7 +160,8 @@ class TestRunner:
             # Parent-owned output files are outside the child's writable paths.
             timed_out = False
             with (root / 'stdout').open('w+b') as out, (root / 'stderr').open('w+b') as err:
-                process = subprocess.Popen(command, cwd=snapshot, env=env, stdout=out, stderr=err,
+                process = subprocess.Popen(command, cwd=snapshot, env=env, stdin=subprocess.DEVNULL,
+                                           stdout=out, stderr=err,
                                            start_new_session=True)
                 try:
                     process.wait(timeout=timeout)

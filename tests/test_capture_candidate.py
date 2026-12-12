@@ -109,6 +109,38 @@ class CaptureTests(unittest.TestCase):
             self.assertTrue(result['blocked'])
             self.assertFalse(result['approved'] or result['applied'] or (root / 'blocked.patch').exists())
 
+    def test_fresh_pass_does_not_resurrect_old_failure_on_revision(self):
+        class Revision:
+            def complete(self, *args, **kwargs):
+                return {'complete': True, 'text': 'def target():\n    return helper() + 2\n'}
+
+        class Passing:
+            def run(self, proposal):
+                digest = hashlib.sha256(proposal['text'].encode()).hexdigest()
+                return {'tests': 'executed_zero_exit', 'candidate_sha256': digest}
+            def fresh_inputs(self):
+                pass
+
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            _, _, digest = self.case(root)
+            intent = (root / 'intent.txt').read_text()
+            self.capture(root, digest, check_failed=True, failed_check_summary='Earlier failure',
+                         failed_check_plan_sha256='a' * 64)
+            session = ProposalSession(Revision(), test_runner=Passing())
+            parent = session.resume_job(root / 'job.json', root, intent)['proposal_id']
+            for checked in (False, True):
+                if checked:
+                    session.run_checks(parent)
+                child = session.propose({'revise': parent, 'instruction': 'Add two instead.'})
+                self.assertTrue(child['reviewable'])
+                dest = root / ('revision-' + str(checked) + '.json')
+                session.save_job(child['proposal_id'], root, dest, intent)
+                result = ProposalSession(OfflineCompletion()).resume_job(dest, root, intent)
+                self.assertEqual(result['quarantined'], not checked)
+                self.assertEqual(result['tests'], 'not_run')
+                self.assertFalse(result['approved'] or result['applied'])
+
     def test_failure_metadata_requires_a_failure_and_valid_binding(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)

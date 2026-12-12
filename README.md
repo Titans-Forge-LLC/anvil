@@ -146,7 +146,8 @@ PYTHONPATH=src python3 -m anvil_alpha.cli encode examples/governed_mission.json 
 wire may be `-`, but not both: one stdin stream cannot supply both documents.
 The codec CLI limits each file or stdin operand to 1,048,576 UTF-8 bytes.
 It rejects oversized inputs before decoding JSON or AVP1 and leaves the
-output untouched. The limit includes any JSON byte order mark.
+output untouched. The limit includes any JSON byte order mark. Encoding also
+refuses a wire that would exceed this limit after adding its line ending.
 Omitting the output still writes to stdout. To access a file literally named `-`,
 use its absolute path (`./-` is normalized to `-` by the path parser).
 

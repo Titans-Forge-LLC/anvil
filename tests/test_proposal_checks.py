@@ -69,6 +69,14 @@ class PlanTests(unittest.TestCase):
 class ExecutionTests(unittest.TestCase):
     fixture = PlanTests.fixture
 
+    def test_check_child_has_no_access_to_parent_input(self):
+        with tempfile.TemporaryDirectory() as directory:
+            runner, proposal = self.fixture(Path(directory), 'import sys\nassert sys.stdin.read(1) == ""\n')
+            with patch.object(C.subprocess, 'Popen', wraps=C.subprocess.Popen) as spawn:
+                result = runner.run(proposal)
+            self.assertEqual(result['tests'], 'executed_zero_exit', result['output_tail'])
+            self.assertIs(spawn.call_args.kwargs['stdin'], C.subprocess.DEVNULL)
+
     def test_candidate_pass_and_failure_do_not_modify_source(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

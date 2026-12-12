@@ -159,7 +159,9 @@ top-level Python function still needs the same change after another function
 was edited. Existing v1 checkpoints keep their whole-source equality rule.
 
 At the review prompt choose `j`, confirm the current intent, then choose a new
-private file inside the project, for example `work.anvil-job.json`. Enter reuses
+private file inside the project, for example `work.anvil-job.json`. In other
+repositories, exclude this path locally and check it with `git check-ignore`
+before saving. Capsules can contain complete source and test output. Enter reuses
 the initial request only if it is still known in this session. After a revision
 or restore, supply the full current intent explicitly. Close the workbench and
 reopen offline using the command above. At `File:`, enter:

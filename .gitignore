@@ -7,3 +7,4 @@ build/
 dist/
 anvil-test-receipt*.json
 *.anvil-checkpoint.json
+*.anvil-job.json

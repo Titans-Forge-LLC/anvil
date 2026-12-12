@@ -44,7 +44,7 @@ def _patch(relative, original, replacement):
 
 
 def inspect_jobs(project_root, intent_file, capsules, *, export_patch=None):
-    """Inspect distinct files; optionally export pending changes, never apply."""
+    """Inspect distinct files without applying. The local API can include private check output."""
     if not isinstance(capsules, (list, tuple)) or not 1 <= len(capsules) <= 16:
         raise ValueError('supply 1..16 job capsules, one per source file')
     root = Path(project_root).expanduser().resolve(strict=True)
@@ -86,6 +86,7 @@ def inspect_jobs(project_root, intent_file, capsules, *, export_patch=None):
         notes = packet['historical_notes'] or {}
         if state == 'quarantined' and notes.get('reported_check') == 'failed':
             items[-1]['recorded_failure'] = notes['check_summary']
+            items[-1]['recorded_failure_untrusted'] = True
         if state == 'pending':
             pending.append((capsule, relative, current, view['capsule_sha256']))
 
@@ -150,24 +151,30 @@ def main(argv=None):
     parser.add_argument('--intent-file', required=True, help='file containing your exact current saved task text')
     parser.add_argument('--export-patch', help='create a new Git patch inside the project; no source application')
     parser.add_argument('--json', action='store_true', help='metadata-only summary for another agent')
+    parser.add_argument('--include-failure-output', action='store_true',
+                        help='include private untrusted historical check text, even with --json')
     parser.add_argument('capsules', nargs='+', help='1..16 private capsules, one per source file')
     args = parser.parse_args(argv)
     try:
         result = inspect_jobs(args.project_root, args.intent_file, args.capsules, export_patch=args.export_patch)
     except (OSError, RuntimeError, UnicodeError, ValueError, SyntaxError, RecursionError) as exc:
         if args.json:
-            print(json.dumps({'error': type(exc).__name__, 'message': str(exc),
+            print(json.dumps({'error': type(exc).__name__, 'message': 'Job inspection refused. Inspect locally for details.',
                               'applied': False, 'model_requests': 0}, ensure_ascii=True))
         else:
             print('Job inspection refused: ' + json.dumps(str(exc), ensure_ascii=True))
         return 2
+    if not args.include_failure_output:
+        for row in result['items']:
+            row.pop('recorded_failure', None)
+            row.pop('recorded_failure_untrusted', None)
     if args.json:
         print(json.dumps(result, ensure_ascii=True))
     else:
         for row in result['items']:
             print(row['status'] + ': ' + json.dumps(row['file'], ensure_ascii=True) + ' :: ' + row['symbol'])
             if row.get('recorded_failure'):
-                print('Recorded failure ' + json.dumps(row['recorded_failure'], ensure_ascii=True))
+                print('Untrusted historical failure ' + json.dumps(row['recorded_failure'], ensure_ascii=True))
         print(result['next_step'])
         if result['exported']:
             print('Exported ' + json.dumps(result['output'], ensure_ascii=True))

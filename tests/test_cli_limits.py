@@ -81,6 +81,16 @@ class CLILimitTests(unittest.TestCase):
                 cli.main(["encode", str(source), str(destination)])
             self.assertFalse(destination.exists())
 
+    def test_expanded_wire_does_not_replace_output_with_an_unreadable_operand(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source, destination = root / "source.json", root / "wire.avp1"
+            source.write_bytes(b'"' + b'x' * (LIMIT - 2) + b'"')
+            destination.write_bytes(b"preserved")
+            with self.assertRaisesRegex(ValueError, "wire"):
+                cli.main(["encode", str(source), str(destination)])
+            self.assertEqual(destination.read_bytes(), b"preserved")
+
     def test_file_path_does_not_use_whole_text_helpers(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "input.json"
