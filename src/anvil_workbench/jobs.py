@@ -83,6 +83,9 @@ def inspect_jobs(project_root, intent_file, capsules, *, export_patch=None):
                       'source_sha256': view['source_sha256'],
                       'capsule_sha256': view['capsule_sha256'],
                       'blocking_reasons': view['blocking_reasons']})
+        notes = packet['historical_notes'] or {}
+        if state == 'quarantined' and notes.get('reported_check') == 'failed':
+            items[-1]['recorded_failure'] = notes['check_summary']
         if state == 'pending':
             pending.append((capsule, relative, current, view['capsule_sha256']))
 
@@ -163,6 +166,8 @@ def main(argv=None):
     else:
         for row in result['items']:
             print(row['status'] + ': ' + json.dumps(row['file'], ensure_ascii=True) + ' :: ' + row['symbol'])
+            if row.get('recorded_failure'):
+                print('Recorded failure ' + json.dumps(row['recorded_failure'], ensure_ascii=True))
         print(result['next_step'])
         if result['exported']:
             print('Exported ' + json.dumps(result['output'], ensure_ascii=True))

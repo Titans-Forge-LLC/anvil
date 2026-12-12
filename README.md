@@ -6,6 +6,10 @@ its scope and diff, save it, and resume review without asking the model again.
 
 Status: `LIMITED PUBLIC BETA`
 
+[Run the offline recovery demo](experiments/SESSION_RECOVERY.md) to reopen a
+saved draft, preserve another edit and check a patch in a temporary copy.
+The demo uses Python and Git and needs no model.
+
 **[Start with one small edit](experiments/START_HERE.md)**, or read the
 [workbench reference](experiments/WORKBENCH.md).
 
@@ -140,6 +144,9 @@ PYTHONPATH=src python3 -m anvil_alpha.cli encode examples/governed_mission.json 
 
 `benchmark -` reads JSON from stdin. For `verify`, either the JSON source or the
 wire may be `-`, but not both: one stdin stream cannot supply both documents.
+The codec CLI limits each file or stdin operand to 1,048,576 UTF-8 bytes.
+It rejects oversized inputs before decoding JSON or AVP1 and leaves the
+output untouched. The limit includes any JSON byte order mark.
 Omitting the output still writes to stdout. To access a file literally named `-`,
 use its absolute path (`./-` is normalized to `-` by the path parser).
 

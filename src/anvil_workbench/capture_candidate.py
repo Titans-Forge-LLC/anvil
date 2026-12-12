@@ -29,6 +29,8 @@ def capture(
     *,
     context_symbols=(),
     check_failed=False,
+    failed_check_summary=None,
+    failed_check_plan_sha256=None,
 ):
     """Import one top-level Python function's change, retaining no test success.
 
@@ -41,6 +43,18 @@ def capture(
         raise ValueError('project_root must be a directory')
     if type(check_failed) is not bool:
         raise ValueError('check_failed must be a boolean')
+    if failed_check_summary is not None and (
+        not check_failed or not isinstance(failed_check_summary, str)
+        or not 1 <= len(failed_check_summary) <= 2000
+        or any(not char.isprintable() for char in failed_check_summary)
+    ):
+        raise ValueError('invalid captured failure summary')
+    if failed_check_plan_sha256 is not None and (
+        failed_check_summary is None or not isinstance(failed_check_plan_sha256, str)
+        or len(failed_check_plan_sha256) != 64
+        or any(c not in '0123456789abcdef' for c in failed_check_plan_sha256)
+    ):
+        raise ValueError('invalid captured check SHA-256')
     if (
         type(expected_source_sha256) is not str
         or len(expected_source_sha256) != 64
@@ -119,8 +133,8 @@ def capture(
         proposal['quarantined'] = True
         proposal['historical_notes_untrusted'] = {
             'untrusted': True,
-            'check_summary': 'Operator reported a failed check.',
-            'test_plan_sha256': None,
+            'check_summary': failed_check_summary or 'Operator reported a failed check.',
+            'test_plan_sha256': failed_check_plan_sha256,
             'reported_check': 'failed',
         }
     destination = Path(output)

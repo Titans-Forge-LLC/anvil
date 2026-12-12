@@ -93,4 +93,33 @@ class CaptureTests(unittest.TestCase):
             self.assertIsNone(json.loads((root/'job.json').read_text())['historical_notes'])
             self.assertEqual((root/'a.py').read_text(),source)
 
+
+    def test_bound_failure_stays_historical_and_blocks_export(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            _, _, digest = self.case(root)
+            summary = 'Check exited 1: pytest -q test_example.py'
+            self.capture(root, digest, check_failed=True, failed_check_summary=summary,
+                         failed_check_plan_sha256='d' * 64)
+            notes = json.loads((root / 'job.json').read_text())['historical_notes']
+            self.assertEqual(notes['test_plan_sha256'], 'd' * 64)
+            self.assertTrue(notes['untrusted'])
+            result = jobs.inspect_jobs(root, 'intent.txt', ['job.json'], export_patch='blocked.patch')
+            self.assertEqual(result['items'][0]['recorded_failure'], summary)
+            self.assertTrue(result['blocked'])
+            self.assertFalse(result['approved'] or result['applied'] or (root / 'blocked.patch').exists())
+
+    def test_failure_metadata_requires_a_failure_and_valid_binding(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            _, _, digest = self.case(root)
+            for overrides in (dict(failed_check_summary='claim'),
+                              dict(check_failed=True, failed_check_plan_sha256='a' * 64),
+                              dict(check_failed=True, failed_check_summary='bad\nsummary'),
+                              dict(check_failed=True, failed_check_summary='exit 1',
+                                   failed_check_plan_sha256='z' * 64)):
+                with self.subTest(args=overrides), self.assertRaises(ValueError):
+                    self.capture(root, digest, **overrides)
+                self.assertFalse((root / 'job.json').exists())
+
 if __name__=='__main__':unittest.main()

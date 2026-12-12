@@ -1,5 +1,5 @@
 {
-  "allowlist_sha256": "562e56ab4b3517398c75b0b581a74972d45a7ec25a5f3734c002628eccadf656",
+  "allowlist_sha256": "bba7807bcf8d22e81023a41a136a814d4e746bf8b2f9ac05ecb8035a297314bb",
   "canonical_name": "Adaptive Neural Vector Instruction Language",
   "checks": [
     {
@@ -44,7 +44,7 @@
     },
     {
       "path": ".github/workflows/conformance.yml",
-      "sha256": "fe243feed5c010a5106c7c3aac1658d2341a55e1c36620bfca20a2e474d6ab31"
+      "sha256": "74612b28accf87c8aa7b82829adb8d52c60c1839b63aa667c79d77319d4fa19b"
     },
     {
       "path": ".gitignore",
@@ -100,11 +100,11 @@
     },
     {
       "path": "PUBLIC_RELEASE_FILE_ALLOWLIST_V0_1.json",
-      "sha256": "562e56ab4b3517398c75b0b581a74972d45a7ec25a5f3734c002628eccadf656"
+      "sha256": "bba7807bcf8d22e81023a41a136a814d4e746bf8b2f9ac05ecb8035a297314bb"
     },
     {
       "path": "README.md",
-      "sha256": "ecd84db08441bb520e7fed457dd4b616df7b8091af28dc242d7773f500762e97"
+      "sha256": "723d2053662bfec70b3e7c167daa7f93d229c8f3f1787a2c2f0acd4ce6ae3429"
     },
     {
       "path": "RELEASE_EVIDENCE_PACKET.md",
@@ -159,6 +159,14 @@
       "sha256": "49e9715acc179c81bddf1b24073b74b12a62fcd548d0af687cf8a13115fa6b61"
     },
     {
+      "path": "experiments/SESSION_RECOVERY.md",
+      "sha256": "d0b1bf034b7c973ecf827cd5649d0cfed4ff6808e5d8a0b6b7c444eb812e16d0"
+    },
+    {
+      "path": "experiments/SESSION_RECOVERY_COMPARISON.md",
+      "sha256": "f2cce32eeba1a6ce5118bc53e698a4dae382fc2cb4d62750a2158158806278fd"
+    },
+    {
       "path": "experiments/SPLASH_LIVE_SMOKE.md",
       "sha256": "b6fc32d50dba6f39539214bf074666c5068afd904133cdd48d4a03bb09743b38"
     },
@@ -168,7 +176,7 @@
     },
     {
       "path": "experiments/START_HERE.md",
-      "sha256": "907328e29bcc72fbf458e4b0fdd9c831d84cb7b33f7160e7f831ba9e924f28c8"
+      "sha256": "490e11acdda46a004f11220814b3d73a1bf6003dcb5f28924455383ef9d93a3a"
     },
     {
       "path": "experiments/WORKBENCH.md",
@@ -201,6 +209,18 @@
     {
       "path": "experiments/reasoning-signature/contract.json",
       "sha256": "2b5914bd732958610aa7c8dcccd48a8a450e81fbf7c2569881b336ca0620872c"
+    },
+    {
+      "path": "experiments/recovery_comparison.py",
+      "sha256": "0a4a2e6688b874c4d1488b70a606bb8b43322dde528eae0e0e52a9fd19b733fb"
+    },
+    {
+      "path": "experiments/session_recovery_demo.py",
+      "sha256": "9df1812b029a805a042f1ad1be344ed08ca6838c2876390bab0831b522a8dfe4"
+    },
+    {
+      "path": "experiments/session_recovery_results_20261009.json",
+      "sha256": "e2eb0b3d0f6b8e9a9aaf710d2ba42f51e375eb4009e247f41412254f5c5b0562"
     },
     {
       "path": "experiments/source_draft_screen.json",
@@ -300,7 +320,7 @@
     },
     {
       "path": "src/anvil_alpha/cli.py",
-      "sha256": "fc9d39dcb9be39d4374fcaac457226c2aed8d4c1a5a3e716340bd0ccb7991882"
+      "sha256": "573ae0aa7732b787af3283b61da8d648394661e3f12748de43adbb2e5510fb9c"
     },
     {
       "path": "src/anvil_alpha/codec.py",
@@ -316,11 +336,11 @@
     },
     {
       "path": "src/anvil_workbench/capture_candidate.py",
-      "sha256": "bddaa2b72f5c622e5aeb6ce751b79352139a821cac962b111772a589f08f407c"
+      "sha256": "f3b8dd8f97d6c486214575258dc72d2c7ba31a2b08fddca79b07832d652d995f"
     },
     {
       "path": "src/anvil_workbench/jobs.py",
-      "sha256": "33dd91b1b1063dff9b831395ce57689f2c2a90c917eae96bdf0ddbd3676b98f0"
+      "sha256": "407df816798e1c7170185a4b9777138e815ac1592923255fee9f665188b63a3f"
     },
     {
       "path": "src/anvil_workbench/pre_draft.py",
@@ -340,7 +360,11 @@
     },
     {
       "path": "tests/test_capture_candidate.py",
-      "sha256": "c18fa6127abda24be2a95d3ba938c4f7ebac9d48b042418fea4aec1a0f09afdb"
+      "sha256": "cd1f500fc07e8e59ac20ce2469edc4f835a990a3abf1d8aa5c2479da2419d39a"
+    },
+    {
+      "path": "tests/test_cli_limits.py",
+      "sha256": "58706528d3ab5e4a05b07f1e23a98454b904ecc63206ae5afa8502c2ddf8cbbd"
     },
     {
       "path": "tests/test_codec.mjs",
